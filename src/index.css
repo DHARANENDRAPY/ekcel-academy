@@ -1,0 +1,92 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    background-color: #faf9f6;
+    color: #121826;
+    overflow-x: clip;
+  }
+
+  body {
+    overflow-x: clip;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Montserrat', system-ui, sans-serif;
+    letter-spacing: -0.025em;
+  }
+}
+
+/* Custom subtle editorial utilities */
+.editorial-grain {
+  background-image: radial-gradient(rgba(0, 63, 157, 0.06) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+.hero-radial {
+  background:
+    radial-gradient(ellipse 75% 65% at 72% 45%, rgba(74, 128, 236, 0.24) 0%, transparent 62%),
+    radial-gradient(ellipse 55% 45% at 15% 85%, rgba(251, 219, 49, 0.08) 0%, transparent 60%),
+    linear-gradient(150deg, #061936 0%, #002c6e 48%, #003f9d 100%);
+}
+
+/* Lenis smooth scroll base rules */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+/* Mask reveal helpers */
+.reveal-mask {
+  overflow: hidden;
+}
+
+.mask-image-reveal {
+  clip-path: inset(0 0 0 0);
+  will-change: clip-path, transform;
+}
+
+/* Focus visibility for keyboard accessibility */
+:focus-visible {
+  outline: 2px solid #fbdb31;
+  outline-offset: 3px;
+}
+
+/* Subtle custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #f2f4f8;
+}
+::-webkit-scrollbar-thumb {
+  background: #003f9d;
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #002c6e;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
